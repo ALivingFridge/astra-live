@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+authors = [{name = "ALivingFridge"}]
+maintainers = [{name = "ALivingFridge"}]
+name = "astra-live"
+version = "0.1.0rc1"
+description = "Offline validation and project-scoped packaging for eight agent Skills"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+astra-kit = "astra_live.cli:main"
+
+[tool.setuptools]
+packages = ["astra_live"]
+package-dir = {astra_live = "."}
+include-package-data = false
+
+[tool.setuptools.package-data]
+astra_live = [
+  "manifest.json",
+  "examples/*.json",
+  "kit/.agents/skills/autonomous-run/SKILL.md",
+  "kit/.agents/skills/figure-it-out/SKILL.md",
+  "kit/.agents/skills/pause-safely/SKILL.md",
+  "kit/.agents/skills/poteto-mode/SKILL.md",
+  "kit/.agents/skills/poteto-mode/references/freshness.md",
+  "kit/.agents/skills/poteto-mode/references/methods/architect.md",
+  "kit/.agents/skills/poteto-mode/references/methods/benchmark-checklist.md",
+  "kit/.agents/skills/poteto-mode/references/methods/patterns.md",
+  "kit/.agents/skills/poteto-mode/references/methods/tdd.md",
+  "kit/.agents/skills/poteto-mode/references/methods/typescript-best-practices.md",
+  "kit/.agents/skills/poteto-mode/references/methods/unslop.md",
+  "kit/.agents/skills/poteto-mode/references/methods/why.md",
+  "kit/.agents/skills/poteto-mode/references/playbooks/authoring-a-skill.md",
+  "kit/.agents/skills/poteto-mode/references/playbooks/bug-fix.md",
+  "kit/.agents/skills/poteto-mode/references/playbooks/feature.md",
+  "kit/.agents/skills/poteto-mode/references/playbooks/hillclimb.md",
+  "kit/.agents/skills/poteto-mode/references/playbooks/investigation.md",
+  "kit/.agents/skills/poteto-mode/references/playbooks/multi-phase-plan.md",
+  "kit/.agents/skills/poteto-mode/references/playbooks/perf-issue.md",
+  "kit/.agents/skills/poteto-mode/references/playbooks/refactoring.md",
+  "kit/.agents/skills/poteto-mode/references/playbooks/runtime-forensics.md",
+  "kit/.agents/skills/poteto-mode/references/playbooks/trace-forensics.md",
+  "kit/.agents/skills/poteto-mode/references/playbooks/visual-parity.md",
+  "kit/.agents/skills/poteto-mode/references/principles.md",
+  "kit/.agents/skills/poteto-mode/references/principles/attack-the-premise.md",
+  "kit/.agents/skills/poteto-mode/references/principles/boundary-discipline.md",
+  "kit/.agents/skills/poteto-mode/references/principles/build-the-lever.md",
+  "kit/.agents/skills/poteto-mode/references/principles/encode-lessons-in-structure.md",
+  "kit/.agents/skills/poteto-mode/references/principles/exhaust-the-design-space.md",
+  "kit/.agents/skills/poteto-mode/references/principles/experience-first.md",
+  "kit/.agents/skills/poteto-mode/references/principles/explain-the-number.md",
+  "kit/.agents/skills/poteto-mode/references/principles/fix-root-causes.md",
+  "kit/.agents/skills/poteto-mode/references/principles/foundational-thinking.md",
+  "kit/.agents/skills/poteto-mode/references/principles/guard-the-context-window.md",
+  "kit/.agents/skills/poteto-mode/references/principles/laziness-protocol.md",
+  "kit/.agents/skills/poteto-mode/references/principles/make-operations-idempotent.md",
+  "kit/.agents/skills/poteto-mode/references/principles/migrate-callers-then-delete-legacy-apis.md",
+  "kit/.agents/skills/poteto-mode/references/principles/minimize-reader-load.md",
+  "kit/.agents/skills/poteto-mode/references/principles/model-the-domain.md",
+  "kit/.agents/skills/poteto-mode/references/principles/never-block-on-the-human.md",
+  "kit/.agents/skills/poteto-mode/references/principles/outcome-oriented-execution.md",
+  "kit/.agents/skills/poteto-mode/references/principles/redesign-from-first-principles.md",
+  "kit/.agents/skills/poteto-mode/references/principles/separate-before-serializing-shared-state.md",
+  "kit/.agents/skills/poteto-mode/references/principles/sequence-verifiable-units.md",
+  "kit/.agents/skills/poteto-mode/references/principles/subtract-before-you-add.md",
+  "kit/.agents/skills/poteto-mode/references/principles/test-behavior-not-implementation.md",
+  "kit/.agents/skills/poteto-mode/references/principles/type-system-discipline.md",
+  "kit/.agents/skills/poteto-mode/references/show-me-your-work/guide.md",
+  "kit/.agents/skills/poteto-mode/references/show-me-your-work/references/decision-log-template.tsv",
+  "kit/.agents/skills/poteto-mode/references/show-me-your-work/scripts/log.sh",
+  "kit/.agents/skills/prototype/SKILL.md",
+  "kit/.agents/skills/prove-it-works/SKILL.md",
+  "kit/.agents/skills/research-eval/SKILL.md",
+  "kit/.agents/skills/research-eval/references/blind-evaluation.md",
+  "kit/.agents/skills/session-pickup/SKILL.md",
+  "kit/AGENTS.md",
+  "kit/LICENSE.pstack",
+  "kit/ORIGIN.md",
+  "kit/README.md"
+]
