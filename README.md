@@ -1,69 +1,76 @@
 # Astra Live
 
-**Author and maintainer · ALivingFridge**
+[中文说明](README.zh-CN.md) · [Read the project rules in Chinese](kit/AGENTS.md)
 
-I adapted Lauren Tan’s pstack for a Chinese-language, single-agent workflow and developed the verification and export tools.
+> Hold off on the chart. I want to compare shipments by weight instead of
+> counting units. Keep checking the inventory IDs.
 
-[简体中文](README.zh-CN.md) · [Original instructions](kit/AGENTS.md) · [Eight Skills](kit/ORIGIN.md) · [Attribution](docs/origin.md)
+In this example, the user has paused one part of the job. The unit-count chart is out of date,
+the replacement is still undecided, and the ID check can continue. If I come
+back tomorrow, I want to know which decision is still open.
 
-A project-scoped, Chinese-language workflow for one agent handling changing
-requirements. This repository preserves the **2.0 RC4.1** kit. The separate
-**0.1.0rc1** command-line utility verifies and exports it without changing a
-global Skill directory.
+Astra Live is my Chinese adaptation of **Lauren Tan’s [pstack](kit/ORIGIN.md)**
+for work with a single agent. The project folder contains short rules and
+eight Skills. The small Python utility in this repository checks the kit
+and exports it to a fresh directory.
 
-## What happens when one requirement changes?
+## What gets recorded
 
-Suppose a project has two outputs, a chart of shipped units and an inventory
-ID check. The user pauses the chart to reconsider its unit. The chart is
-pending, its old result no longer represents a final decision, and the ID
-check can continue. The [scripted example](examples/change.json) appends three
-fictional decisions to a temporary TSV using the included upstream script.
-It reads the rows back and makes no model calls.
+The [scripted example](examples/change.json) records three fictional decisions.
+
+1. `request-01` asks for a chart in units and a separate inventory ID check.
+2. `request-02` puts the chart on hold. Anyone picking up the work should leave the old chart out of the final delivery.
+3. The entry for `inventory.csv` records the ID check as complete. The choice of chart units is still open.
+
+To replay this log, run the following from the repository root on macOS or
+Linux with Bash and Python 3.11 or later.
 
 ```sh
-python3 -IB cli.py verify
 python3 -IB cli.py demo
 ```
 
-Use Python 3.11+ on macOS or Linux with Bash for the demo. Verification
-checks 59 original files, eight Skill headers, internal links and the
-upstream license. It does not test host discovery or measure model behavior.
+The demo sends the three records through the [Bash log writer](kit/.agents/skills/poteto-mode/references/show-me-your-work/scripts/log.sh)
+and reads the temporary TSV back. The output includes `simulation: true` and
+`model_called: false`. The ID check is a line in the example log. Testing
+whether an agent follows the request would require a separate run with a
+model and inventory data.
 
-## Try a separate project
+## Try a project copy
 
-Review [the original project boundaries](kit/AGENTS.md) first. Export to a
-new folder. The command refuses existing destinations.
+Read the [kit README](kit/README.md) first. Choose a destination that does
+not exist yet. Export refuses to overwrite a project.
 
 ```sh
+python3 -IB cli.py verify
 python3 -IB cli.py export live-trial
 python3 -IB cli.py verify live-trial
 ```
 
-Open **live-trial** as its own project in a compatible host, preserving
-`.agents/`. Use the selected Astra configuration. Keep your existing
-workspace separate. Verification compares an untouched distribution exactly.
-Once work begins, additional files will cause that strict check to fail.
+The first check covers the bundled kit. The last checks the fresh copy against
+the same [manifest](manifest.json). Both check the contents of 59 files,
+eight Skill headers, 125 local links and the upstream license. Run the last
+check **before** you start working. Adding a project file will make a later
+comparison differ from the original distribution.
 
-| Need | Skill |
-| --- | --- |
-| Choose a method for a complex task | poteto-mode |
-| Find a verifiable approach | figure-it-out |
-| Compare options with a prototype | prototype |
-| Follow an authorized task to an observable endpoint | autonomous-run |
-| Pause a specified part of ongoing work | pause-safely |
-| Reconstruct context from saved evidence | session-pickup |
-| Check the delivered result via the user's entry point | prove-it-works |
-| Assess evaluation design and inference limits | research-eval |
+Open `live-trial` as a separate project in a compatible host, keep the hidden
+`.agents/` directory and select the model there. The helper leaves global
+settings alone. Session handoff depends on the records you save.
 
-## Distribution
+## Where to look in the kit
 
-For an installed local helper run `python3 -m pip install .`, then
-`astra-kit verify`. This installs the helper into the chosen Python
-environment. It does not register Skills with a host. Run
-`python3 -IB -m unittest discover -s tests -v` from source.
+For the request above, start with [pause-safely](kit/.agents/skills/pause-safely/SKILL.md).
+For a later session, see [session-pickup](kit/.agents/skills/session-pickup/SKILL.md).
+To check the finished work against its sources, see [prove-it-works](kit/.agents/skills/prove-it-works/SKILL.md).
+The [adaptation notes](kit/ORIGIN.md) map all eight Skills to their sources
+and explain what I left out.
 
-Adapted from Lauren Tan's pstack. See [the retained MIT notice](kit/LICENSE.pstack)
-and [original mapping](kit/ORIGIN.md). The kit provides no background
-scheduler, model switching or automated publication.
+The version number `2.0 RC4.1` identifies the preserved
+Chinese kit. `0.1.0rc1` identifies the verifier and exporter. Install the
+helper with `python3 -m pip install .` in a virtual environment and run
+`astra-kit verify`. Run its tests with `python3 -IB -m unittest discover -s tests -v`.
 
-[Contribute](CONTRIBUTING.md) · [Privacy](SECURITY.md) · [Wrapper license](LICENSE)
+Chinese adaptation and helper by **ALivingFridge**. The [distribution record](docs/origin.md)
+covers the original archive and AI-assisted packaging. The [upstream MIT notice](kit/LICENSE.pstack)
+and [helper license](LICENSE) are both included.
+
+[Handling project logs](SECURITY.md) · [Contributing](CONTRIBUTING.md)
